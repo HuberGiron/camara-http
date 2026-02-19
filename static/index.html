@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Detección con MediaPipe</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" alt="Logo" class="logo" />
+    <h1>Detección con MediaPipe</h1>
+  </header>
+
+  <div>
+    <label for="cameraPicker">Fuente de cámara:</label>
+    <select id="cameraPicker">
+      <option value="none">Ninguna cámara</option>
+      <option value="mjpeg">Stream del servidor (MJPEG)</option>
+      <option value="device">Cámara del dispositivo</option>
+    </select>
+
+    <label for="modelPicker">Modelo de detección:</label>
+    <select id="modelPicker">
+      <option value="none">Ningún modelo</option>
+      <option value="hands">Manos (esqueleto)</option>
+      <option value="pose">Persona (esqueleto)</option>
+    </select>
+  </div>
+
+  <!-- Fuente MJPEG (solo para dibujar en canvas) -->
+  <img id="mjpegSource" alt="mjpeg" style="display:none;" />
+
+  <div class="camera-container">
+    <canvas id="canvas" width="640" height="480"></canvas>
+  </div>
+
+  <p id="handStatus">Esperando detección...</p>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils"></script>
+
+  <script src="/static/script.js" defer></script>
+</body>
+</html>
